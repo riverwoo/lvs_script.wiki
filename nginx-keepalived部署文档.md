@@ -3,13 +3,13 @@
 * Keepalived-1.2.16
 * Nginx-1.4.7
 
-主nginx负载均衡：10.0.2.233 （通过keepalived配置了VIP：10.0.2.245供外使用）
-副nginx负载均衡：10.0.2.238  （通过keepalived配置了VIP：10.0.2.245供外使用）
+<br>主nginx负载均衡：10.0.2.233 （通过keepalived配置了VIP：10.0.2.245供外使用）</br>
+<br>副nginx负载均衡：10.0.2.238  （通过keepalived配置了VIP：10.0.2.245供外使用）</br>
 
 后端web服务器：
-10.0.2.234
-10.0.2.235
-注：省略nginx安装步骤。
+<br>10.0.2.234</br>
+<br>10.0.2.235</br>
+<br>注：省略nginx安装步骤。</br>
 
 1、	主、副服务器nginx配置：
 vi /usr/local/nginx/conf/nginx.conf
@@ -40,24 +40,24 @@ upstream www.test.com {
 ```
 
 2、	安装keepalived
-yum -y install popt popt-devel
+<br>yum -y install popt popt-devel</br>
 
-cd /data/software
-wget http://www.keepalived.org/software/keepalived-1.2.16.tar.gz
-tar zxf ../software/keepalived-1.2.16.tar.gz
-cd keepalived-1.2.8
-./configure --prefix=/usr/local/keepalived --sysconf=/etc
-make && make install
+<br>cd /data/software</br>
+<br>wget http://www.keepalived.org/software/keepalived-1.2.16.tar.gz</br>
+<br>tar zxf ../software/keepalived-1.2.16.tar.gz</br>
+<br>cd keepalived-1.2.8</br>
+<br>./configure --prefix=/usr/local/keepalived --sysconf=/etc</br>
+<br>make && make install</br>
 
-cp /usr/local/keepalived/sbin/keepalived  /bin/
-chkconfig --add keepalived
-chkconfig keepalived on
+<br>cp /usr/local/keepalived/sbin/keepalived  /bin/</br>
+<br>chkconfig --add keepalived</br>
+<br>chkconfig keepalived on</br>
 
 3、	keepalive设置
-cp /etc/keepalived/keepalived.conf /etc/keepalived/keepalived.conf_bak
+<br>cp /etc/keepalived/keepalived.conf /etc/keepalived/keepalived.conf_bak</br>
 
 MASTER：
-vi /etc/keepalived/keepalived.conf
+<br>vi /etc/keepalived/keepalived.conf</br>
 
 ```
 ! Configuration File for keepalived
@@ -102,10 +102,10 @@ vrrp_instance VI_1 {
 默认的配置文件中，没有子网掩码，从而导致使用了默认子网掩码255.255.255.255，如果导致无法从其它机器访问虚拟IP（keepalived虚拟IP无法ping通），可将虚拟IP加上子网掩码(10.0.2.245/24)
 
 按同样的方法配置BACKUP节点并修改配置文件，可将MASTER节点的配置文件复制到BACKUP节点，并修改以下几项：
-state BACKUP
-priority 80 #(priority比MASTER稍低即可)
+<br>state BACKUP</br>
+<br>priority 80 #(priority比MASTER稍低即可)</br>
 
-4、	监控nginx进程的脚本：monitor_nginx.sh 内容如下：
+<br>4、	监控nginx进程的脚本：monitor_nginx.sh 内容如下：</br>
 vi /home/monitor_nginx.sh
 ```
 #!/bin/bash
@@ -116,11 +116,11 @@ fi
 ```
 chmod +x /home/monitor_nginx.sh
 
-10.0.2.233 10.0.2.238都启动keepalived：
-service keepalived start
+<br>10.0.2.233 10.0.2.238都启动keepalived：</br>
+<br>service keepalived start</br>
 
-当keepalived启动后，我们可以用命令：
-ip add show eth0 来看我们的eth0网卡是否被添加了虚拟IP，如下图：
+<br>当keepalived启动后，我们可以用命令：</br>
+<br>ip add show eth0 来看我们的eth0网卡是否被添加了虚拟IP，如下图：</br>
 ![](http://diantou.tk/wp-content/uploads/2016/07/keepalived1.jpg)
 
 到此安装完成，测试MASTER节点down掉，虚拟IP自动绑定到BACKUP节点上。
